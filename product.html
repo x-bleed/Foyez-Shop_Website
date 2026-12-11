@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — Shop Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="product-page-body">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M12 3c2.5 3.2 3.5 6.2 3.5 9a3.5 3.5 0 0 1-7 0c0-2.8 1-5.8 3.5-9Z" />
+          <path d="M12 15.5c-3.5 0-6.5-2-8-5 2.5-.5 5 .5 6.8 2.4" />
+          <path d="M12 15.5c3.5 0 6.5-2 8-5-2.5-.5-5 .5-6.8 2.4" />
+        </svg>
+        <span data-shop-name>Shop Name</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link active">Shop</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-whatsapp btn-sm nav-whatsapp-desktop" data-whatsapp-general>WhatsApp</a>
+        <button id="hamburger-btn" class="hamburger-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link active">Shop</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="#" class="btn btn-whatsapp btn-block" data-whatsapp-general>Order on WhatsApp</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="shop.html">Shop</a>
+      <span>/</span>
+      <a id="breadcrumb-category" href="shop.html">Category</a>
+      <span>/</span>
+      <span id="breadcrumb-name">Product</span>
+    </nav>
+
+    <div id="product-not-found" class="empty-state" hidden>
+      <p>Product not found.</p>
+      <div style="margin-top: 16px;">
+        <a href="shop.html" class="btn btn-primary">Back to shop</a>
+      </div>
+    </div>
+
+    <div id="product-detail" class="product-detail-grid" hidden>
+      <!-- 1. Gallery -->
+      <div>
+        <div class="gallery-main">
+          <img id="main-photo" src="" alt="" />
+        </div>
+        <div id="gallery-thumbs" class="gallery-thumbs"></div>
+      </div>
+
+      <!-- 2. Info & 3. Order button -->
+      <div class="product-info-col">
+        <p id="product-brand" class="product-brand-kicker"></p>
+        <h1 id="product-title" class="product-detail-title"></h1>
+
+        <div class="product-detail-prices">
+          <span id="product-price" class="price-current"></span>
+          <span id="product-original-price" class="price-original" hidden></span>
+          <span id="product-discount-badge" class="badge badge-sale" hidden></span>
+        </div>
+
+        <div>
+          <span id="product-stock-badge" class="badge"></span>
+        </div>
+
+        <p id="product-description" class="product-description"></p>
+
+        <div>
+          <a id="product-category-chip" href="shop.html" class="chip"></a>
+        </div>
+
+        <div>
+          <a id="order-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">
+            Order on WhatsApp
+          </a>
+          <p class="small-text" style="margin-top: 8px;">
+            Opens WhatsApp with the product name and price filled in.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Related products -->
+    <section id="related-section" class="page-section" hidden>
+      <div class="section-header">
+        <h2 class="section-heading">You may also like</h2>
+      </div>
+      <div id="related-grid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-shop-name>Shop Name</span>
+      <span>|</span>
+      <a href="#" data-whatsapp-general>WhatsApp</a>
+      <span>|</span>
+      <a href="#" data-facebook-link>Facebook</a>
+      <span>|</span>
+      <span data-year>2026</span>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky Order on WhatsApp bar -->
+  <div id="sticky-mobile-order" class="sticky-mobile-order" hidden>
+    <a id="sticky-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">
+      Order on WhatsApp
+    </a>
+  </div>
+
+  <script type="module" src="js/product.js"></script>
+</body>
+</html>

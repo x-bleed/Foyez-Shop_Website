@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Shop Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 1. Navbar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M12 3c2.5 3.2 3.5 6.2 3.5 9a3.5 3.5 0 0 1-7 0c0-2.8 1-5.8 3.5-9Z" />
+          <path d="M12 15.5c-3.5 0-6.5-2-8-5 2.5-.5 5 .5 6.8 2.4" />
+          <path d="M12 15.5c3.5 0 6.5-2 8-5-2.5-.5-5 .5-6.8 2.4" />
+        </svg>
+        <span data-shop-name>Shop Name</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link active">Shop</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-whatsapp btn-sm nav-whatsapp-desktop" data-whatsapp-general>WhatsApp</a>
+        <button id="hamburger-btn" class="hamburger-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link active">Shop</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="#" class="btn btn-whatsapp btn-block" data-whatsapp-general>Order on WhatsApp</a>
+    </nav>
+  </header>
+
+  <main class="container" style="padding-bottom: 48px;">
+    <div class="shop-header">
+      <h1 class="section-heading">All products</h1>
+      <p id="product-count" class="small-text">Loading products...</p>
+    </div>
+
+    <!-- 2. Search and sort -->
+    <div class="shop-controls-bar">
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Search by name or brand..."
+        aria-label="Search products by name or brand"
+      />
+      <div class="mobile-filter-sort-row">
+        <button id="mobile-filters-btn" class="btn btn-outline mobile-filters-btn" type="button" aria-expanded="false">
+          Filters
+        </button>
+        <select id="sort-select" class="sort-select" aria-label="Sort products">
+          <option value="newest">Sort: Newest</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      <!-- 3. Filters -->
+      <aside id="filters-panel" class="filters-panel" aria-label="Product filters">
+        <div>
+          <h2 class="filter-group-title">Category</h2>
+          <div id="category-filters" class="filter-options"></div>
+        </div>
+
+        <div>
+          <h2 class="filter-group-title">Brand</h2>
+          <div id="brand-filters" class="filter-options"></div>
+        </div>
+
+        <div>
+          <h2 class="filter-group-title">Availability</h2>
+          <label class="toggle-label">
+            <span class="toggle-switch">
+              <input id="in-stock-toggle" type="checkbox" />
+              <span class="toggle-slider"></span>
+            </span>
+            <span>In stock only</span>
+          </label>
+        </div>
+
+        <button id="clear-filters-btn" class="btn btn-outline btn-sm" type="button">Reset filters</button>
+      </aside>
+
+      <!-- 4. Product grid & 5. Load more -->
+      <div>
+        <div id="product-grid" class="product-grid shop-product-grid"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          No products match your search or filters.
+        </div>
+        <div class="load-more-wrap">
+          <button id="load-more-btn" class="btn btn-outline" type="button" hidden>Load more</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-shop-name>Shop Name</span>
+      <span>|</span>
+      <a href="#" data-whatsapp-general>WhatsApp</a>
+      <span>|</span>
+      <a href="#" data-facebook-link>Facebook</a>
+      <span>|</span>
+      <span data-year>2026</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/shop.js"></script>
+</body>
+</html>

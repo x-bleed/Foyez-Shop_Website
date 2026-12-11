@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Shop Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="login-shell">
+    <!-- Top bar -->
+    <header class="login-topbar">
+      <div class="container login-topbar-inner">
+        <a href="../index.html" class="brand-logo" style="font-size: 18px;">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span data-shop-name>Shop Name</span>
+        </a>
+        <a href="../index.html" class="small-text" style="font-weight: 500;">View Store &rarr;</a>
+      </div>
+    </header>
+
+    <!-- Main Split Layout -->
+    <main class="login-main">
+      <div class="container login-split-grid">
+        <!-- Left Welcome Column -->
+        <div class="login-welcome">
+          <h1 class="login-welcome-title">Welcome Back</h1>
+          <p class="login-welcome-sub">Manage your products, prices, and stock in one place.</p>
+          <div class="login-accent-line" aria-hidden="true"></div>
+          <svg class="login-bag-graphic" viewBox="0 0 220 200" fill="none" aria-hidden="true">
+            <rect x="42" y="64" width="136" height="114" rx="14" fill="#FFFFFF" stroke="#E2DCDC" stroke-width="2" />
+            <path d="M78 64V48a32 32 0 0 1 64 0v16" stroke="#1F1A1B" stroke-width="3" stroke-linecap="round" />
+            <path d="M98 106h24v28a4 4 0 0 1-4 4h-16a4 4 0 0 1-4-4v-28Z" stroke="#6E686A" stroke-width="2" />
+            <path d="M104 106v-5a6 6 0 0 1 12 0v5" stroke="#6E686A" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- Right Login Card (No Google / Apple buttons) -->
+        <div>
+          <div class="login-card">
+            <h2 class="login-card-title">Log In</h2>
+            <p class="login-card-sub">Sign in to your admin account</p>
+
+            <form id="login-form" novalidate>
+              <div class="form-group">
+                <label for="username" class="form-label" style="display: none;">Username</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                  </svg>
+                  <input
+                    id="username"
+                    class="form-input input-with-icon"
+                    type="text"
+                    autocomplete="username"
+                    placeholder="Username"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="password" class="form-label" style="display: none;">Password</label>
+                <div class="password-wrap input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  </svg>
+                  <input
+                    id="password"
+                    class="form-input input-with-icon"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Password"
+                    required
+                  />
+                  <button id="toggle-password" class="password-toggle-btn" type="button">Show</button>
+                </div>
+              </div>
+
+              <button id="signin-btn" class="btn btn-dark btn-block" type="submit" style="margin-top: 8px; height: 48px;">
+                Log In &rarr;
+              </button>
+
+              <div id="login-error" class="login-error" role="alert">
+                Wrong username or password
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Trust Strip -->
+    <footer class="login-footer-strip">
+      <div class="container login-footer-items">
+        <span>&#128737; Secure Admin Access</span>
+        <span>&#128230; Catalog Management</span>
+        <span>&#128274; Only one admin account</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="../js/admin-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Shop Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <!-- 1. Top bar -->
+  <header class="admin-topbar">
+    <div class="admin-topbar-title"><span data-shop-name>Shop Name</span> Admin</div>
+    <div class="admin-topbar-right">
+      <span id="admin-email" class="admin-email"></span>
+      <button id="logout-btn" class="btn btn-primary btn-sm" type="button">Logout</button>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <!-- 2. Sidebar -->
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+      <button id="nav-products" type="button" class="admin-nav-item active">Products</button>
+      <button id="nav-categories" type="button" class="admin-nav-item">Categories</button>
+      <a href="../index.html" class="admin-nav-item" target="_blank" rel="noopener noreferrer">View site</a>
+    </aside>
+
+    <main class="admin-main">
+      <section id="products-view">
+      <div class="admin-header-row">
+        <h1 class="section-heading">Products</h1>
+        <button id="add-product-btn" class="btn btn-primary" type="button">+ Add product</button>
+      </div>
+
+      <!-- 3. Search and filters (reusing Shop filter logic) -->
+      <div class="admin-filters-row">
+        <input
+          id="admin-search"
+          class="search-input"
+          type="search"
+          placeholder="Search products..."
+          aria-label="Search products"
+        />
+        <select id="admin-category-filter" class="sort-select" aria-label="Filter by category">
+          <option value="all">All categories</option>
+        </select>
+        <select id="admin-stock-filter" class="sort-select" aria-label="Filter by stock">
+          <option value="all">All stock</option>
+          <option value="in">In stock</option>
+          <option value="out">Out of stock</option>
+        </select>
+      </div>
+
+      <!-- 4. Quick stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total</div>
+          <div id="stat-total" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">In stock</div>
+          <div id="stat-in-stock" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Out of stock</div>
+          <div id="stat-out-stock" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">On sale</div>
+          <div id="stat-on-sale" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <!-- 5. Table -->
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Featured</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination-row">
+        <span id="pagination-info" class="small-text">Page 1 of 1</span>
+        <button id="prev-page-btn" class="btn btn-outline btn-sm" type="button" aria-label="Previous page">&lt;</button>
+        <button id="next-page-btn" class="btn btn-outline btn-sm" type="button" aria-label="Next page">&gt;</button>
+      </div>
+      </section>
+
+      <!-- Categories Management View -->
+      <section id="categories-view" hidden>
+        <div class="admin-header-row">
+          <h1 class="section-heading">Categories</h1>
+          <button id="add-category-btn" class="btn btn-primary" type="button">+ Add category</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Icon</th>
+                <th>Name</th>
+                <th>Products</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="categories-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 id="modal-title" class="modal-title">Add product</h2>
+
+      <form id="product-form" novalidate>
+        <div class="form-group">
+          <label for="prod-name" class="form-label">Name *</label>
+          <input id="prod-name" class="form-input" type="text" placeholder="e.g. Hydrating face serum 30ml" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prod-brand" class="form-label">Brand</label>
+            <input id="prod-brand" class="form-input" type="text" placeholder="Brand name" />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-category" class="form-label">Category *</label>
+            <select id="prod-category" class="form-select" required>
+              <option value="">Choose category</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prod-price" class="form-label">Price (Tk) *</label>
+            <input id="prod-price" class="form-input" type="number" min="1" step="1" placeholder="1599" required />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-sale-price" class="form-label">Sale price (optional)</label>
+            <input id="prod-sale-price" class="form-input" type="number" min="1" step="1" placeholder="1350" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-description" class="form-label">Description</label>
+          <textarea id="prod-description" class="form-textarea" placeholder="Short description"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Photos (up to 5)</label>
+          <label for="prod-photos" class="upload-dropzone">
+            Tap to upload. jpg, png or webp, max 2 MB each
+            <input id="prod-photos" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden />
+          </label>
+          <div id="upload-previews" class="upload-previews"></div>
+        </div>
+
+        <div class="modal-toggles">
+          <label class="toggle-label">
+            <span class="toggle-switch">
+              <input id="prod-in-stock" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </span>
+            <span>In stock</span>
+          </label>
+
+          <label class="toggle-label">
+            <span class="toggle-switch">
+              <input id="prod-featured" type="checkbox" />
+              <span class="toggle-slider"></span>
+            </span>
+            <span>Featured</span>
+          </label>
+        </div>
+
+        <div id="form-error-msg" class="form-error-msg" role="alert"></div>
+
+        <div class="modal-footer-btns">
+          <button id="cancel-modal-btn" class="btn btn-outline" type="button">Cancel</button>
+          <button id="save-product-btn" class="btn btn-primary" type="submit">Save product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card modal-card-sm">
+      <h2 id="delete-modal-title" class="modal-title" style="font-size: 20px;">Delete this product?</h2>
+      <p id="delete-product-name" style="font-weight: 600; margin-bottom: 8px;"></p>
+      <p class="small-text" style="margin-bottom: 24px;">
+        Its photos are removed too.<br />This cannot be undone.
+      </p>
+      <div class="modal-footer-btns">
+        <button id="cancel-delete-btn" class="btn btn-outline" type="button">Cancel</button>
+        <button id="confirm-delete-btn" class="btn btn-danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Category Modal -->
+  <div id="category-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+    <div class="modal-card modal-card-sm" style="text-align: left;">
+      <h2 id="category-modal-title" class="modal-title">Add category</h2>
+
+      <form id="category-form" novalidate>
+        <div class="form-group">
+          <label for="cat-name" class="form-label">Name *</label>
+          <input id="cat-name" class="form-input" type="text" placeholder="e.g. Skincare" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cat-icon" class="form-label">Icon (emoji)</label>
+          <input id="cat-icon" class="form-input" type="text" placeholder="e.g. ✨" maxlength="8" />
+        </div>
+
+        <div id="cat-form-error" class="form-error-msg" role="alert"></div>
+
+        <div class="modal-footer-btns" style="margin-top: 16px;">
+          <button id="cancel-cat-modal-btn" class="btn btn-outline" type="button">Cancel</button>
+          <button id="save-cat-btn" class="btn btn-primary" type="submit">Save category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Category Confirmation Modal -->
+  <div id="delete-category-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-cat-title">
+    <div class="modal-card modal-card-sm">
+      <h2 id="delete-cat-title" class="modal-title" style="font-size: 20px;">Delete this category?</h2>
+      <p id="delete-category-name" style="font-weight: 600; margin-bottom: 8px;"></p>
+      <p class="small-text" style="margin-bottom: 24px;">
+        This cannot be undone.
+      </p>
+      <div class="modal-footer-btns">
+        <button id="cancel-delete-cat-btn" class="btn btn-outline" type="button">Cancel</button>
+        <button id="confirm-delete-cat-btn" class="btn btn-danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/admin-dashboard.js"></script>
+</body>
+</html>

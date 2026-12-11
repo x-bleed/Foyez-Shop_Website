@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Shop Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M12 3c2.5 3.2 3.5 6.2 3.5 9a3.5 3.5 0 0 1-7 0c0-2.8 1-5.8 3.5-9Z" />
+          <path d="M12 15.5c-3.5 0-6.5-2-8-5 2.5-.5 5 .5 6.8 2.4" />
+          <path d="M12 15.5c3.5 0 6.5-2 8-5-2.5-.5-5 .5-6.8 2.4" />
+        </svg>
+        <span data-shop-name>Shop Name</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-whatsapp btn-sm nav-whatsapp-desktop" data-whatsapp-general>WhatsApp</a>
+        <button id="hamburger-btn" class="hamburger-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link">Shop</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+      <a href="#" class="btn btn-whatsapp btn-block" data-whatsapp-general>Order on WhatsApp</a>
+    </nav>
+  </header>
+
+  <main class="container" style="padding-top: 32px; padding-bottom: 48px;">
+    <div class="section-header">
+      <h1 class="section-heading">Visit us</h1>
+    </div>
+
+    <div class="contact-grid">
+      <!-- 1. Info cards (each one is a link) -->
+      <div class="info-cards-col">
+        <a id="contact-address-link" href="#" target="_blank" rel="noopener noreferrer" class="info-card">
+          <div class="info-card-icon" aria-hidden="true">📍</div>
+          <div>
+            <div style="font-weight: 600;">Address</div>
+            <div id="contact-address" class="small-text">Dhaka Regency, Khilkhet, Dhaka</div>
+          </div>
+        </a>
+
+        <a id="contact-hours-link" href="#" target="_blank" rel="noopener noreferrer" class="info-card">
+          <div class="info-card-icon" aria-hidden="true">🕒</div>
+          <div>
+            <div style="font-weight: 600;">Opening hours</div>
+            <div id="contact-hours" class="small-text">Sat to Thu, times from owner</div>
+          </div>
+        </a>
+
+        <a href="#" class="info-card" data-whatsapp-general>
+          <div class="info-card-icon" aria-hidden="true">💬</div>
+          <div>
+            <div style="font-weight: 600;">WhatsApp</div>
+            <div id="contact-whatsapp" class="small-text">+880 1XXX XXXXXX</div>
+          </div>
+        </a>
+
+        <a href="#" class="info-card" data-facebook-link>
+          <div class="info-card-icon" aria-hidden="true">📘</div>
+          <div>
+            <div style="font-weight: 600;">Facebook</div>
+            <div class="small-text">Visit our Facebook page</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 2. Map (Google Maps embed iframe, no API key) -->
+      <div>
+        <iframe
+          id="contact-map-embed"
+          class="contact-map-frame"
+          title="Google Maps location"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- 3. WhatsApp band (no contact form on purpose) -->
+    <section class="whatsapp-band">
+      <div>
+        <h2 style="font-size: 22px; margin-bottom: 4px;">Not sure what to buy?</h2>
+        <p class="small-text">Send us a message and we will help you pick.</p>
+      </div>
+      <a href="#" class="btn btn-whatsapp" data-whatsapp-general>Message on WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-shop-name>Shop Name</span>
+      <span>|</span>
+      <a href="#" data-whatsapp-general>WhatsApp</a>
+      <span>|</span>
+      <a href="#" data-facebook-link>Facebook</a>
+      <span>|</span>
+      <span data-year>2026</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { SHOP_CONFIG } from "./js/config.js";
+    import { initSharedChrome } from "./js/render.js";
+
+    initSharedChrome();
+    document.getElementById("contact-address").textContent = SHOP_CONFIG.address;
+    document.getElementById("contact-address-link").href = SHOP_CONFIG.googleMapsUrl;
+    document.getElementById("contact-hours").textContent = SHOP_CONFIG.openingHours;
+    document.getElementById("contact-hours-link").href = SHOP_CONFIG.googleMapsUrl;
+    document.getElementById("contact-whatsapp").textContent = SHOP_CONFIG.whatsappDisplay;
+    document.getElementById("contact-map-embed").src = SHOP_CONFIG.googleMapsEmbedUrl;
+  </script>
+</body>
+</html>
